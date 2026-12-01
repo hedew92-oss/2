@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ประตูชุมพล · ต.ในเมือง นครราชสีมา | TRAVEL GO</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:'Prompt',sans-serif;
+  background:#f2f9f3;
+  background-image:radial-gradient(#246b451c 1.25px,transparent 1.25px),linear-gradient(180deg,#eef7f0,#f7fbf4 55%,#edf6ee);
+  background-size:22px 22px,100% 100%;
+  color:#1f3d2b;line-height:1.65;
+}
+
+/* ส่วนหัว */
+header{
+  background:linear-gradient(110deg,#174d34,#246b45);
+  color:white;
+  padding:14px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 4px 16px #18492e2e;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+.back-link{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#e8f8ed;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+  padding:5px 0;
+}
+.back-link:hover{color:white}
+.back-icon{
+  width:34px;height:34px;border-radius:50%;
+  background:#ffffff20;
+  display:flex;align-items:center;justify-content:center;
+  font-size:25px;line-height:1;
+}
+.menu-toggle{
+  width:42px;height:42px;border:1px solid #ffffff45;
+  border-radius:11px;background:#ffffff12;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:5px;cursor:pointer;
+}
+.menu-toggle span{
+  width:19px;height:2px;border-radius:3px;
+  background:white;transition:.2s;
+}
+.menu-toggle:hover{background:#ffffff25}
+.menu{
+  position:absolute;top:calc(100% + 8px);right:6%;
+  width:220px;padding:8px;background:white;
+  border:1px solid #cce3d1;border-radius:14px;
+  box-shadow:0 10px 28px #153c2540;display:none;
+}
+.menu.show{display:block}
+.menu a{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 12px;border-radius:9px;
+  color:#28583b;text-decoration:none;font-size:14px;
+  transition:.2s;
+}
+.menu a:hover{background:#e9f5ec;color:#174d34}
+
+.hero{
+  position:relative;overflow:hidden;color:#fff;padding:66px 6% 56px;
+  background:linear-gradient(135deg,#123f27e8,#1d5d3bc9 55%,#2f7d52b8),
+  url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+  box-shadow:0 8px 24px #1d5c3a24;
+}
+.hero-inner{max-width:1060px;margin:auto;position:relative;z-index:1}
+.breadcrumb{
+  display:inline-flex;background:#ffffff1f;border:1px solid #ffffff38;
+  padding:6px 14px;border-radius:999px;font-size:13px;color:#e9faee;margin-bottom:14px;
+}
+.hero h1{font-size:35px;margin:0 0 10px;font-weight:700;line-height:1.3}
+.hero-sub{margin:0 0 24px;font-size:15.5px;font-weight:300;color:#e9faee;max-width:760px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-fav,.btn-share{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 20px;
+  border-radius:14px;border:2px solid #ffe07d;background:#fff;color:#18472d;
+  font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;
+  box-shadow:0 6px 18px #0f2c1c29;transition:.2s;
+}
+.btn-fav:hover,.btn-share:hover{transform:translateY(-2px)}
+.btn-fav.saved{background:linear-gradient(135deg,#f8be24,#e3930b);border-color:#fff0b3;color:#fff}
+.btn-share{border:1px solid #fff}
+.btn-map{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 20px;
+  border-radius:14px;background:#113823d9;border:1px solid #ffffff45;
+  color:#fff;text-decoration:none;font-size:14.5px;
+}
+.btn-map:hover{background:#0c2919}
+
+.container{
+  max-width:1060px;margin:32px auto 52px;padding:0 18px;
+  display:grid;grid-template-columns:1.65fr 1fr;gap:22px;align-items:start;
+}
+.card{
+  position:relative;background:#fff;border-radius:18px;border:1px solid #cce3d1;
+  padding:24px;box-shadow:0 6px 20px #246b4512;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,#246b45,#68b37b 65%,#f8be24);
+}
+.card+.card{margin-top:20px}
+.card h2{margin:0 0 14px;font-size:20px;color:#18472d;display:flex;align-items:center;gap:8px}
+.card p{margin:0 0 12px;color:#365041;font-size:15px}
+.card p:last-child{margin-bottom:0}
+
+.photo-banner{
+  position:relative;border-radius:16px;overflow:hidden;border:3px solid #e3f0e6;
+  box-shadow:0 8px 20px #18472d18;margin-bottom:16px;background:#eef7f0;
+}
+.photo-banner img{display:block;width:100%;height:260px;object-fit:cover}
+.photo-caption{
+  background:linear-gradient(90deg,#18472d,#246b45);color:#fff;font-size:13px;
+  padding:9px 14px;display:flex;justify-content:space-between;gap:8px;
+}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.gallery-item{background:#f6fbf7;border:1px solid #d5e8da;border-radius:14px;overflow:hidden}
+.gallery-item img{display:block;width:100%;height:135px;object-fit:cover;background:#eef7f0}
+.gallery-label{padding:8px 10px;font-size:12.5px;font-weight:500;color:#18472d;text-align:center}
+
+.image-loading{
+  display:flex;align-items:center;justify-content:center;
+  color:#66806e;background:#edf6ee;font-size:13px;
+  text-align:center;padding:10px;
+}
+.photo-banner .image-loading{height:260px}
+.gallery-item .image-loading{height:135px}
+.food-thumb.image-loading{height:68px;width:68px;flex-shrink:0;border-radius:12px}
+.image-error{color:#8a6b3c;background:#f8f1df}
+
+.highlight-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.highlight-list li{
+  background:#f6fbf7;border:1px solid #d5e8da;border-left:5px solid #2c8254;
+  border-radius:12px;padding:14px 16px;
+}
+.highlight-list strong{display:block;color:#18472d;font-size:15.5px;margin-bottom:3px}
+.highlight-list span{font-size:14px;color:#526c5c}
+
+.food-list{display:flex;flex-direction:column;gap:12px}
+.food-item{display:flex;gap:12px;align-items:center;background:#f7fcf8;border:1px solid #d7e9dc;border-radius:14px;padding:10px 12px}
+.food-thumb{width:68px;height:68px;border-radius:12px;object-fit:cover;flex-shrink:0;background:#eef7f0}
+.food-info strong{display:block;font-size:15px;color:#18472d;margin-bottom:2px}
+.food-info span{display:block;font-size:13px;color:#546e5e;line-height:1.45}
+.food-badge{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:600;color:#9a5b00;background:#fff4d1;border:1px solid #f7d97e;padding:2px 9px;border-radius:999px}
+
+.info-list{display:flex;flex-direction:column;gap:13px}
+.info-item{padding-bottom:12px;border-bottom:1px solid #e7f1ea}
+.info-item:last-child{border-bottom:none;padding-bottom:0}
+.info-label{font-size:13px;font-weight:600;color:#2c8254;margin-bottom:2px}
+.info-value{font-size:14.5px;color:#1f3d2b}
+.tag-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{background:#eaf6ee;color:#1e5c3b;border:1px solid #c5e2ce;padding:5px 12px;border-radius:999px;font-size:13px}
+
+.map-frame{width:100%;height:280px;border:0;border-radius:14px;display:block}
+.map-note{font-size:13px!important;color:#617568!important;margin-top:9px!important}
+.weather-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.weather-item{background:#f3faf5;border:1px solid #d5e8da;border-radius:13px;padding:13px}
+.weather-label{font-size:12px;color:#557260}
+.weather-value{font-size:20px;font-weight:700;color:#18472d;margin-top:3px}
+.weather-status{font-size:12px;color:#66806e;margin-top:12px}
+
+.review-link{display:block;background:#f3faf5;border:1px solid #d5e8da;border-radius:13px;padding:15px;color:#18472d;text-decoration:none}
+.review-link:hover{background:#eaf6ee}
+.review-link strong{display:block;margin-bottom:5px}
+.review-link span{font-size:13px;color:#587262}
+
+.nav-step-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn-step{flex:1;min-width:130px;text-align:center;padding:11px 14px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:500}
+.btn-step-prev{background:#eef6f0;color:#18472d;border:1px solid #c6dfd0}
+.btn-step-next{background:linear-gradient(135deg,#246b45,#3c915b);color:#fff}
+
+footer{background:linear-gradient(90deg,#1d5c3a,#246b45 60%,#2f7d52);color:#e9faee;text-align:center;padding:22px 16px;font-size:13px}
+
+.tg-floating-wrap{position:fixed;right:22px;bottom:28px;z-index:9999;touch-action:none;user-select:none}
+.tg-floating-btn{
+  position:relative;width:62px;height:62px;border-radius:50%;border:2px solid #ffe07d;
+  background:linear-gradient(135deg,#f8be24,#e3930b);color:#fff;font-size:28px;
+  display:flex;align-items:center;justify-content:center;cursor:grab;
+  box-shadow:0 10px 24px #183d2b3b,0 0 0 4px #f8be242e;
+}
+.tg-floating-btn:active{cursor:grabbing;transform:scale(.96)}
+.tg-fav-badge{
+  position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;padding:0 6px;
+  border-radius:999px;background:#e53935;color:#fff;border:2px solid #fff;
+  font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
+}
+.tg-confirm-backdrop{
+  position:fixed;inset:0;background:#0e241866;backdrop-filter:blur(2px);
+  z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;
+}
+.tg-confirm-backdrop.show{display:flex}
+.tg-confirm-box{
+  width:min(360px,100%);background:#fff;border:1px solid #cce3d1;border-radius:20px;
+  padding:24px 22px;text-align:center;box-shadow:0 18px 40px #102b1c40;color:#1f3d2b;
+}
+.tg-confirm-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,#ffe27a,#f5ae1c);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center}
+.tg-confirm-title{font-size:19px;font-weight:700;margin:0 0 6px;color:#18472d}
+.tg-confirm-desc{font-size:14px;color:#587262;margin:0 0 20px}
+.tg-confirm-actions{display:flex;gap:10px;justify-content:center}
+.tg-btn-choice{flex:1;padding:11px 16px;border-radius:12px;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;border:none}
+.tg-btn-yes{background:linear-gradient(135deg,#246b45,#3c915b);color:#fff}
+.tg-btn-no{background:#eef4f0;color:#355241;border:1px solid #c9dcd0}
+
+.back-top{
+  position:fixed;right:25px;bottom:105px;width:45px;height:45px;border:0;
+  border-radius:50%;background:#246b45;color:#fff;font-size:21px;cursor:pointer;
+  box-shadow:0 5px 15px #183d2b38;z-index:999;display:none;
+}
+.back-top.show{display:block}
+
+@media(max-width:820px){.container{grid-template-columns:1fr}}
+@media(max-width:600px){
+  header{padding:12px 16px}
+  .menu{right:16px}
+  .back-link{font-size:13px}
+  .hero{padding:48px 16px 40px}
+  .hero h1{font-size:26px}
+  .hero-sub{font-size:14px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .btn-fav,.btn-map,.btn-share{justify-content:center}
+  .gallery-grid{grid-template-columns:1fr}
+  .photo-banner img{height:200px}
+  .photo-banner .image-loading{height:200px}
+  .weather-grid{grid-template-columns:1fr 1fr}
+  .map-frame{height:230px}
+  .tg-floating-btn{width:56px;height:56px;font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="korat-mueang-1.html" class="back-link" onclick="goBack(event)">
+    <span class="back-icon">‹</span>
+    ย้อนกลับ
+  </a>
+  <button class="menu-toggle" id="menuToggle"
+    type="button" aria-label="เปิดเมนู" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="menu" id="menu">
+    <a href="index.html">⌂ หน้าแรก</a>
+    <a href="korat-mueang.html">▦ กลับหน้าอำเภอเมือง</a>
+    <a href="index.html#favorites">★ รายการโปรด</a>
+    <a href="weather.html">☀ สภาพอากาศ</a>
+  </nav>
+</header>
+
+<section class="hero" id="placeHero">
+  <div class="hero-inner">
+    <div class="breadcrumb">📍 จ.นครราชสีมา · อ.เมืองนครราชสีมา · ต.ในเมือง</div>
+    <h1>ประตูชุมพล</h1>
+    <p class="hero-sub">ประตูเมืองเก่าแก่และหนึ่งในสัญลักษณ์สำคัญของนครราชสีมา สถานที่ที่สะท้อนเรื่องราวทางประวัติศาสตร์และวิถีชีวิตของชาวโคราช</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-fav" id="favBtn" onclick="togglePlaceFavorite()">
+        <span id="favStar">☆</span>
+        <span id="favText">บันทึกรายการโปรด</span>
+      </button>
+      <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=ประตูชุมพล+นครราชสีมา" target="_blank" rel="noopener">🗺️ เปิดแผนที่ Google Maps</a>
+      <button type="button" class="btn-share" onclick="sharePlace()">🔗 แชร์สถานที่นี้</button>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <div>
+    <article class="card">
+      <h2>🏛️ ประวัติและความสำคัญ</h2>
+      <div class="photo-banner">
+        <img id="mainPlaceImage" alt="ประตูชุมพล จังหวัดนครราชสีมา" loading="eager">
+        <div class="photo-caption">
+          <span>🏛️ ประตูชุมพล เมืองนครราชสีมา</span>
+          <span>ประตูเมืองเก่า</span>
+        </div>
+      </div>
+
+      <p><strong>ประตูชุมพล</strong> เป็นหนึ่งในประตูเมืองเก่าของจังหวัดนครราชสีมา ตั้งอยู่บริเวณใจกลางเมือง ใกล้กับอนุสาวรีย์ท้าวสุรนารี หรือที่ชาวโคราชเรียกว่า “ย่าโม” เป็นสถานที่สำคัญที่สะท้อนให้เห็นถึงลักษณะการวางผังเมืองและแนวกำแพงเมืองในอดีต</p>
+
+      <p>ประตูเมืองแห่งนี้เป็นส่วนหนึ่งของพื้นที่เมืองเก่านครราชสีมา ซึ่งมีประวัติความเป็นมายาวนาน ตัวประตูมีรูปแบบสถาปัตยกรรมที่เป็นเอกลักษณ์ และยังคงเป็นจุดหมายที่นักท่องเที่ยวแวะมาชม ถ่ายภาพ และเรียนรู้เรื่องราวของเมืองโคราช</p>
+
+      <p>ปัจจุบันประตูชุมพลเป็นหนึ่งในจุดถ่ายภาพและแลนด์มาร์กสำคัญของเมือง โดยบริเวณใกล้เคียงยังมีพื้นที่อนุสาวรีย์ท้าวสุรนารีและย่านเมืองเก่าให้เดินเที่ยวชมต่อได้</p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img id="galleryImage1" alt="ประตูชุมพล" loading="lazy">
+          <div class="gallery-label">🏛️ ซุ้มประตูชุมพล</div>
+        </div>
+        <div class="gallery-item">
+          <img id="galleryImage2" alt="ประตูชุมพลและบริเวณโดยรอบ" loading="lazy">
+          <div class="gallery-label">📍 บริเวณประตูชุมพล</div>
+        </div>
+        <div class="gallery-item">
+          <img id="galleryImage3" alt="บรรยากาศเมืองเก่าโคราช" loading="lazy">
+          <div class="gallery-label">🌼 บรรยากาศย่านเมืองเก่า</div>
+        </div>
+      </div>
+      <p id="placeImageStatus" class="map-note">กำลังค้นหารูปภาพจาก Wikimedia Commons...</p>
+    </article>
+
+    <article class="card">
+      <h2>✨ กิจกรรมและไฮไลต์ที่ไม่ควรพลาด</h2>
+      <ul class="highlight-list">
+        <li>
+          <strong>1. ชมสถาปัตยกรรมประตูเมืองเก่า</strong>
+          <span>สังเกตรูปแบบซุ้มประตูและรายละเอียดของสิ่งก่อสร้างที่เป็นเอกลักษณ์ของเมืองนครราชสีมา</span>
+        </li>
+        <li>
+          <strong>2. ถ่ายภาพกับแลนด์มาร์กเมืองโคราช</strong>
+          <span>เก็บภาพประตูชุมพลเป็นที่ระลึก โดยเฉพาะช่วงเช้าหรือช่วงเย็นที่แสงธรรมชาติเหมาะกับการถ่ายภาพ</span>
+        </li>
+        <li>
+          <strong>3. เดินลอดซุ้มประตูตามความเชื่อ</strong>
+          <span>มีความเชื่อที่เล่าต่อกันมาว่าการเดินลอดประตูชุมพลเกี่ยวข้องกับการได้กลับมาเยือนโคราช การทำงานหรืออยู่อาศัย และการได้คู่ครองเป็นชาวโคราช ทั้งนี้เป็นความเชื่อส่วนบุคคล</span>
+        </li>
+        <li>
+          <strong>4. เรียนรู้ประวัติศาสตร์เมืองโคราช</strong>
+          <span>ใช้โอกาสนี้ศึกษาความเป็นมาของเมืองเก่าและความสำคัญของประตูเมืองในอดีต</span>
+        </li>
+      </ul>
+    </article>
+  </div>
+
+  <aside>
+    <div class="card">
+      <h2>🍜 อาหารอร่อยที่แนะนำในเมืองโคราช</h2>
+      <div class="food-list">
+        <div class="food-item">
+          <img class="food-thumb" id="foodImage1" alt="ผัดหมี่โคราช" loading="lazy">
+          <div class="food-info">
+            <strong>ผัดหมี่โคราช</strong>
+            <span>อาหารขึ้นชื่อของจังหวัด เส้นหมี่ผัดกับซอสปรุงรสเฉพาะ กินคู่กับผักสด</span>
+            <span class="food-badge">อาหารขึ้นชื่อ</span>
+          </div>
+        </div>
+        <div class="food-item">
+          <img class="food-thumb" id="foodImage2" alt="ส้มตำ" loading="lazy">
+          <div class="food-info">
+            <strong>ส้มตำ</strong>
+            <span>เมนูรสจัดจ้านที่หาทานได้ตามร้านอาหารในตัวเมืองโคราช</span>
+            <span class="food-badge">เมนูยอดนิยม</span>
+          </div>
+        </div>
+        <div class="food-item">
+          <img class="food-thumb" id="foodImage3" alt="ไส้กรอกอีสาน" loading="lazy">
+          <div class="food-info">
+            <strong>ไส้กรอกอีสาน</strong>
+            <span>ของกินเล่นรสเปรี้ยวเค็ม นิยมรับประทานคู่กับขิงและผักสด</span>
+            <span class="food-badge">อาหารท้องถิ่น</span>
+          </div>
+        </div>
+        <div class="food-item">
+          <img class="food-thumb" id="foodImage4" alt="ไก่ย่าง" loading="lazy">
+          <div class="food-info">
+            <strong>ไก่ย่างและอาหารอีสาน</strong>
+            <span>เลือกทานคู่กับข้าวเหนียวและน้ำจิ้มแจ่ว เป็นอีกหนึ่งเมนูที่นิยมในภาคอีสาน</span>
+            <span class="food-badge">อาหารอีสาน</span>
+          </div>
+        </div>
+      </div>
+      <p id="foodImageStatus" class="map-note">กำลังค้นหารูปอาหาร...</p>
+    </div>
+
+    <div class="card">
+      <h2>📌 ข้อมูลการท่องเที่ยว</h2>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-label">ที่ตั้ง</div>
+          <div class="info-value">บริเวณถนนจอมพล ตำบลในเมือง อำเภอเมืองนครราชสีมา จังหวัดนครราชสีมา</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">เวลาเปิด - ปิด</div>
+          <div class="info-value">บริเวณประตูเมืองเป็นพื้นที่สาธารณะ สามารถชมด้านนอกได้ โดยควรตรวจสอบข้อจำกัดการเข้าพื้นที่ในวันที่มีการจัดกิจกรรม</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">ค่าเข้าชม</div>
+          <div class="info-value">ไม่มีการเก็บค่าเข้าชมบริเวณประตูเมือง</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">การเดินทางและที่จอดรถ</div>
+          <div class="info-value">เดินทางได้ด้วยรถยนต์ส่วนตัว รถโดยสารในตัวเมือง หรือรถรับจ้าง เนื่องจากอยู่ในเขตใจกลางเมือง ควรใช้พื้นที่จอดรถที่อนุญาตและเดินเท้าเข้ามายังบริเวณประตูเมือง</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">ข้อแนะนำเพิ่มเติม</div>
+          <div class="info-value">ระมัดระวังรถยนต์และรถจักรยานยนต์ขณะถ่ายภาพ ไม่กีดขวางทางสัญจร และช่วยกันรักษาความสะอาดของสถานที่</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">หมวดหมู่</div>
+          <div class="tag-wrap">
+            <span class="tag">ประวัติศาสตร์</span>
+            <span class="tag">สถาปัตยกรรม</span>
+            <span class="tag">แลนด์มาร์ก</span>
+            <span class="tag">วัฒนธรรม</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🗺️ แผนที่ตำแหน่งสถานที่</h2>
+      <iframe class="map-frame"
+        src="https://maps.google.com/maps?q=ประตูชุมพล%20นครราชสีมา&t=&z=17&ie=UTF8&iwloc=&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="แผนที่ประตูชุมพล">
+      </iframe>
+      <p class="map-note">แสดงตำแหน่งประตูชุมพล จังหวัดนครราชสีมา</p>
+    </div>
+
+    <div class="card">
+      <h2>🌤️ สภาพอากาศปัจจุบัน</h2>
+      <div class="weather-grid">
+        <div class="weather-item">
+          <div class="weather-label">🌡️ อุณหภูมิ</div>
+          <div class="weather-value" id="weatherTemp">กำลังโหลด</div>
+        </div>
+        <div class="weather-item">
+          <div class="weather-label">💧 ความชื้น</div>
+          <div class="weather-value" id="weatherHumidity">กำลังโหลด</div>
+        </div>
+        <div class="weather-item">
+          <div class="weather-label">🌧️ โอกาสฝนตก</div>
+          <div class="weather-value" id="weatherRain">กำลังโหลด</div>
+        </div>
+        <div class="weather-item">
+          <div class="weather-label">💨 ความเร็วลม</div>
+          <div class="weather-value" id="weatherWind">กำลังโหลด</div>
+        </div>
+      </div>
+      <div class="weather-status" id="weatherStatus">กำลังเชื่อมต่อข้อมูลสภาพอากาศ...</div>
+    </div>
+
+    <div class="card">
+      <h2>⭐ คะแนนและความคิดเห็นจากผู้เข้าชม</h2>
+      <a class="review-link"
+        href="https://www.google.com/maps/search/?api=1&query=ประตูชุมพล+นครราชสีมา"
+        target="_blank" rel="noopener">
+        <strong>ดูคะแนนและความคิดเห็นบน Google Maps ↗</strong>
+        <span>ตรวจสอบคะแนนรีวิวและความคิดเห็นจากผู้เข้าชมจริงได้จาก Google Maps</span>
+      </a>
+      <p style="font-size:13px;color:#687c6e;margin-top:12px">
+        เว็บไซต์ TRAVEL GO ไม่เปิดให้ผู้เข้าชมเขียนรีวิวหรือให้คะแนนเอง และไม่ได้แสดงคะแนนที่ยังไม่ได้ตรวจสอบจากแหล่งข้อมูลจริง
+      </p>
+    </div>
+
+    <div class="nav-step-row">
+      <a class="btn-step btn-step-prev" href="korat-mueang-1-1.html">← ก่อนหน้า: ลานย่าโม</a>
+      <a class="btn-step btn-step-next" href="korat-mueang-1-3.html">ถัดไป: วัดพระนารายณ์ →</a>
+    </div>
+  </aside>
+</main>
+
+<footer>TRAVEL GO | ท่องเที่ยวภาคตะวันออกเฉียงเหนือ</footer>
+
+<button type="button" class="back-top" id="backTopBtn"
+ onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="กลับไปด้านบน">↑</button>
+
+<div class="tg-floating-wrap" id="tgFloatingFavWrap">
+  <button type="button" class="tg-floating-btn" id="tgFloatingFavBtn"
+   aria-label="รายการโปรด" title="ลากย้ายตำแหน่ง หรือกดเพื่อเปิดดูรายการโปรด">
+   ★<span class="tg-fav-badge" id="tgFavBadge">0</span>
+  </button>
+</div>
+
+<div class="tg-confirm-backdrop" id="tgConfirmModal" onclick="handleTgBackdropClick(event)">
+  <div class="tg-confirm-box" role="dialog" aria-modal="true" aria-labelledby="tgConfirmTitle">
+    <div class="tg-confirm-icon">★</div>
+    <h3 class="tg-confirm-title" id="tgConfirmTitle">ดูรายการโปรดหรือไม่?</h3>
+    <p class="tg-confirm-desc" id="tgConfirmDesc"></p>
+    <div class="tg-confirm-actions">
+      <button type="button" class="tg-btn-choice tg-btn-yes" onclick="confirmTgGoFavorites(true)">ใช่</button>
+      <button type="button" class="tg-btn-choice tg-btn-no" onclick="confirmTgGoFavorites(false)">ไม่</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ระบบย้อนกลับและเมนู */
+function goBack(event){
+  if(window.history.length>1){
+    event.preventDefault();
+    window.history.back();
+  }
+}
+
+const menuToggle=document.getElementById("menuToggle");
+const menu=document.getElementById("menu");
+
+menuToggle.addEventListener("click",function(event){
+  event.stopPropagation();
+  const isOpen=menu.classList.toggle("show");
+  menuToggle.setAttribute("aria-expanded",isOpen);
+});
+
+document.addEventListener("click",function(event){
+  if(!menu.contains(event.target)&&!menuToggle.contains(event.target)){
+    menu.classList.remove("show");
+    menuToggle.setAttribute("aria-expanded","false");
+  }
+});
+
+menu.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",function(){
+    menu.classList.remove("show");
+    menuToggle.setAttribute("aria-expanded","false");
+  });
+});
+
+/* ระบบรายการโปรด */
+const PLACE_ID = "pratu-chumphon";
+const TG_FAV_KEY = "travelgo_favorites_v1";
+const TG_POS_KEY = "travelgo_floating_star_pos_v1";
+
+function getTgFavIds(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(TG_FAV_KEY) || "[]");
+    return Array.isArray(raw) ? raw : [];
+  }catch(e){return [];}
+}
+
+function setTgFavIds(ids){
+  localStorage.setItem(TG_FAV_KEY,JSON.stringify(ids));
+}
+
+function syncFavUI(animate=false){
+  const ids = getTgFavIds();
+  const isSaved = ids.includes(PLACE_ID);
+
+  const btn = document.getElementById("favBtn");
+  const star = document.getElementById("favStar");
+  const text = document.getElementById("favText");
+
+  if(btn && star && text){
+    btn.classList.toggle("saved",isSaved);
+    star.textContent = isSaved ? "★" : "☆";
+    text.textContent = isSaved ? "บันทึกในรายการโปรดแล้ว" : "บันทึกรายการโปรด";
+  }
+
+  const badge = document.getElementById("tgFavBadge");
+  const floatBtn = document.getElementById("tgFloatingFavBtn");
+
+  if(badge) badge.textContent = String(ids.length);
+
+  if(animate && floatBtn){
+    floatBtn.animate(
+      [{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],
+      {duration:350}
+    );
+  }
+}
+
+function togglePlaceFavorite(){
+  const ids = getTgFavIds();
+  const idx = ids.indexOf(PLACE_ID);
+
+  if(idx > -1) ids.splice(idx,1);
+  else ids.push(PLACE_ID);
+
+  setTgFavIds(ids);
+  syncFavUI(true);
+}
+
+function openTgConfirmModal(){
+  const count = getTgFavIds().length;
+  document.getElementById("tgConfirmDesc").textContent =
+    `คุณบันทึกรายการโปรดไว้ ${count} รายการ ต้องการดูรายการโปรดที่หน้าแรกใช่ไหม`;
+  document.getElementById("tgConfirmModal").classList.add("show");
+}
+
+function confirmTgGoFavorites(go){
+  document.getElementById("tgConfirmModal").classList.remove("show");
+  if(go) window.location.href = "index.html#favorites";
+}
+
+function handleTgBackdropClick(e){
+  if(e.target.id === "tgConfirmModal") confirmTgGoFavorites(false);
+}
+
+/* ระบบลากย้ายปุ่มดาว */
+(function initTgDraggableStar(){
+  const wrap = document.getElementById("tgFloatingFavWrap");
+  const btn = document.getElementById("tgFloatingFavBtn");
+  if(!wrap || !btn) return;
+
+  function clampPos(left,top){
+    const maxX = Math.max(8,window.innerWidth-wrap.offsetWidth-8);
+    const maxY = Math.max(8,window.innerHeight-wrap.offsetHeight-8);
+    return {
+      left:Math.min(maxX,Math.max(8,left)),
+      top:Math.min(maxY,Math.max(8,top))
+    };
+  }
+
+  try{
+    const saved = JSON.parse(localStorage.getItem(TG_POS_KEY)||"null");
+    if(saved && typeof saved.left==="number" && typeof saved.top==="number"){
+      const pos = clampPos(saved.left,saved.top);
+      wrap.style.left=pos.left+"px";
+      wrap.style.top=pos.top+"px";
+      wrap.style.right="auto";
+      wrap.style.bottom="auto";
+    }
+  }catch(e){}
+
+  let isPointerDown=false,hasMoved=false;
+  let startX=0,startY=0,originLeft=0,originTop=0;
+
+  btn.addEventListener("pointerdown",e=>{
+    if(e.button!==undefined && e.button!==0) return;
+    isPointerDown=true;
+    hasMoved=false;
+
+    const rect=wrap.getBoundingClientRect();
+    startX=e.clientX;startY=e.clientY;
+    originLeft=rect.left;originTop=rect.top;
+
+    wrap.style.left=rect.left+"px";
+    wrap.style.top=rect.top+"px";
+    wrap.style.right="auto";
+    wrap.style.bottom="auto";
+
+    btn.setPointerCapture(e.pointerId);
+  });
+
+  btn.addEventListener("pointermove",e=>{
+    if(!isPointerDown) return;
+    const dx=e.clientX-startX,dy=e.clientY-startY;
+    if(Math.hypot(dx,dy)>6) hasMoved=true;
+    if(!hasMoved) return;
+
+    const pos=clampPos(originLeft+dx,originTop+dy);
+    wrap.style.left=pos.left+"px";
+    wrap.style.top=pos.top+"px";
+  });
+
+  btn.addEventListener("pointerup",e=>{
+    if(!isPointerDown) return;
+    isPointerDown=false;
+
+    if(btn.hasPointerCapture(e.pointerId)) btn.releasePointerCapture(e.pointerId);
+
+    if(hasMoved){
+      const rect=wrap.getBoundingClientRect();
+      localStorage.setItem(TG_POS_KEY,JSON.stringify({left:rect.left,top:rect.top}));
+    }else{
+      openTgConfirmModal();
+    }
+  });
+
+  btn.addEventListener("pointercancel",()=>{isPointerDown=false;});
+
+  window.addEventListener("storage",e=>{
+    if(e.key===TG_FAV_KEY || e.key===null) syncFavUI(true);
+  });
+
+  window.addEventListener("resize",()=>{
+    const rect=wrap.getBoundingClientRect();
+    const pos=clampPos(rect.left,rect.top);
+    wrap.style.left=pos.left+"px";
+    wrap.style.top=pos.top+"px";
+    wrap.style.right="auto";
+    wrap.style.bottom="auto";
+  });
+})();
+
+/* แชร์หน้าสถานที่ */
+async function sharePlace(){
+  const shareData={
+    title:"ประตูชุมพล | TRAVEL GO",
+    text:"ชมข้อมูลท่องเที่ยวประตูชุมพล จังหวัดนครราชสีมา",
+    url:window.location.href
+  };
+
+  if(navigator.share){
+    try{
+      await navigator.share(shareData);
+    }catch(error){
+      if(error.name!=="AbortError") alert("ไม่สามารถแชร์ได้ในขณะนี้");
+    }
+  }else{
+    try{
+      await navigator.clipboard.writeText(window.location.href);
+      alert("คัดลอกลิงก์แล้ว สามารถนำไปแชร์ได้");
+    }catch(error){
+      prompt("คัดลอกลิงก์นี้เพื่อแชร์",window.location.href);
+    }
+  }
+}
+
+/* ค้นหารูปภาพจาก Wikimedia Commons API */
+async function searchCommonsImage(searchTerm,width=900){
+  const params=new URLSearchParams({
+    action:"query",
+    generator:"search",
+    gsrsearch:searchTerm+" filetype:bitmap",
+    gsrnamespace:"6",
+    gsrlimit:"8",
+    prop:"imageinfo",
+    iiprop:"url",
+    iiurlwidth:String(width),
+    format:"json",
+    origin:"*"
+  });
+
+  const apiURL="https://commons.wikimedia.org/w/api.php?"+params.toString();
+  const response=await fetch(apiURL);
+
+  if(!response.ok) throw new Error("ค้นหารูปภาพไม่สำเร็จ");
+
+  const data=await response.json();
+  const pages=Object.values(data.query?.pages||{});
+
+  const images=pages
+    .filter(page=>page.imageinfo && page.imageinfo.length)
+    .map(page=>({
+      title:page.title,
+      url:page.imageinfo[0].thumburl||page.imageinfo[0].url
+    }))
+    .filter(item=>item.url);
+
+  return images;
+}
+
+function setImageWithFallback(img,source){
+  if(!img) return;
+
+  img.onerror=()=>{
+    img.onerror=null;
+    img.removeAttribute("src");
+    img.alt="ไม่พบรูปภาพ";
+    img.classList.add("image-error");
+  };
+
+  img.src=source;
+}
+
+function setImageLoading(img){
+  if(!img) return;
+  img.classList.add("image-loading");
+}
+
+/* โหลดภาพประตูชุมพล */
+async function loadPlaceImages(){
+  const status=document.getElementById("placeImageStatus");
+
+  const imageTargets=[
+    document.getElementById("mainPlaceImage"),
+    document.getElementById("galleryImage1"),
+    document.getElementById("galleryImage2"),
+    document.getElementById("galleryImage3")
+  ];
+
+  imageTargets.forEach(setImageLoading);
+
+  try{
+    const searches=[
+      "Pratu Chumphon Nakhon Ratchasima",
+      "Pratu Chumphon Korat",
+      "ประตูชุมพล นครราชสีมา",
+      "Nakhon Ratchasima old city gate"
+    ];
+
+    let found=[];
+
+    for(const term of searches){
+      try{
+        const results=await searchCommonsImage(term,1100);
+        results.forEach(item=>{
+          if(!found.some(existing=>existing.title===item.title)){
+            found.push(item);
+          }
+        });
+      }catch(error){
+        console.warn("ค้นหารูปไม่สำเร็จ:",term,error);
+      }
+
+      if(found.length>=4) break;
+    }
+
+    if(found.length===0){
+      status.textContent="ยังไม่พบรูปประตูชุมพลจาก Wikimedia Commons";
+      imageTargets.forEach(img=>{
+        img.alt="ยังไม่พบรูปภาพ";
+        img.classList.add("image-error");
+      });
+      return;
+    }
+
+    imageTargets.forEach((img,index)=>{
+      if(found[index]){
+        img.classList.remove("image-loading");
+        setImageWithFallback(img,found[index].url);
+      }else{
+        img.alt="ไม่พบรูปภาพเพิ่มเติม";
+        img.classList.add("image-error");
+      }
+    });
+
+    const hero=document.getElementById("placeHero");
+    if(found[0]){
+      hero.style.backgroundImage=
+        `linear-gradient(135deg,#123f27e8,#1d5d3bc9 55%,#2f7d52b8),url("${found[0].url}")`;
+    }
+
+    status.textContent=
+      `ค้นพบรูปภาพ ${Math.min(found.length,4)} ภาพจาก Wikimedia Commons`;
+
+  }catch(error){
+    console.error(error);
+    status.textContent="ไม่สามารถค้นหารูปภาพได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต";
+  }
+}
+
+/* โหลดภาพอาหาร */
+async function loadFoodImages(){
+  const status=document.getElementById("foodImageStatus");
+
+  const foodSearches=[
+    {id:"foodImage1",term:"Pad mee Korat Thai noodle"},
+    {id:"foodImage2",term:"Som tam Thai papaya salad"},
+    {id:"foodImage3",term:"Sai krok Isan Thai sausage"},
+    {id:"foodImage4",term:"Kai yang Thai grilled chicken"}
+  ];
+
+  let success=0;
+
+  for(const food of foodSearches){
+    const img=document.getElementById(food.id);
+    setImageLoading(img);
+
+    try{
+      const results=await searchCommonsImage(food.term,400);
+
+      if(results.length){
+        img.classList.remove("image-loading");
+        setImageWithFallback(img,results[0].url);
+        success++;
+      }else{
+        img.alt="ไม่พบรูปอาหาร";
+        img.classList.add("image-error");
+      }
+    }catch(error){
+      console.warn("โหลดรูปอาหารไม่สำเร็จ:",food.term,error);
+      img.alt="ไม่สามารถโหลดรูปอาหารได้";
+      img.classList.add("image-error");
+    }
+  }
+
+  status.textContent=`โหลดรูปอาหารได้ ${success} จาก 4 ภาพ`;
+}
+
+/* สภาพอากาศจาก Open-Meteo */
+async function loadPlaceWeather(){
+  const status=document.getElementById("weatherStatus");
+
+  try{
+    const geoURL="https://geocoding-api.open-meteo.com/v1/search?name=Nakhon%20Ratchasima&count=10&language=en&format=json";
+    const geoResponse=await fetch(geoURL);
+    if(!geoResponse.ok) throw new Error("Geocoding unavailable");
+
+    const geoData=await geoResponse.json();
+    const place=geoData.results?.find(item=>
+      item.country_code==="TH" &&
+      item.name.toLowerCase()==="nakhon ratchasima"
+    );
+
+    if(!place) throw new Error("Location not found");
+
+    const weatherURL=
+      `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&hourly=precipitation_probability&forecast_days=1&timezone=Asia%2FBangkok`;
+
+    const weatherResponse=await fetch(weatherURL);
+    if(!weatherResponse.ok) throw new Error("Weather unavailable");
+
+    const data=await weatherResponse.json();
+    const current=data.current;
+    const now=new Date(current.time).getTime();
+
+    let rainChance=null;
+
+    if(data.hourly?.time && data.hourly?.precipitation_probability){
+      let nearest=0,difference=Infinity;
+
+      data.hourly.time.forEach((time,index)=>{
+        const diff=Math.abs(new Date(time).getTime()-now);
+        if(diff<difference){difference=diff;nearest=index;}
+      });
+
+      rainChance=data.hourly.precipitation_probability[nearest];
+    }
+
+    document.getElementById("weatherTemp").textContent=`${current.temperature_2m} °C`;
+    document.getElementById("weatherHumidity").textContent=`${current.relative_humidity_2m} %`;
+    document.getElementById("weatherRain").textContent=
+      rainChance===null ? "ไม่มีข้อมูล" : `${rainChance} %`;
+    document.getElementById("weatherWind").textContent=`${current.wind_speed_10m} กม./ชม.`;
+
+    status.textContent=
+      `ข้อมูลสภาพอากาศบริเวณตัวเมืองนครราชสีมา จาก Open-Meteo อัปเดต ${current.time.replace("T"," ")} น.`;
+
+  }catch(error){
+    document.getElementById("weatherTemp").textContent="—";
+    document.getElementById("weatherHumidity").textContent="—";
+    document.getElementById("weatherRain").textContent="—";
+    document.getElementById("weatherWind").textContent="—";
+    status.textContent="ไม่สามารถโหลดข้อมูลสภาพอากาศได้ในขณะนี้ กรุณาลองใหม่ภายหลัง";
+  }
+}
+
+/* ปุ่มกลับด้านบน */
+window.addEventListener("scroll",()=>{
+  document.getElementById("backTopBtn")
+    .classList.toggle("show",window.scrollY>350);
+});
+
+syncFavUI(false);
+loadPlaceImages();
+loadFoodImages();
+loadPlaceWeather();
+</script>
+
+</body>
+</html>

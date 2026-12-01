@@ -1,0 +1,906 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>อนุสาวรีย์ท้าวสุรนารี (ลานย่าโม) · ต.ในเมือง นครราชสีมา | TRAVEL GO</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:'Prompt',sans-serif;
+  background-color:#f2f9f3;
+  background-image:radial-gradient(#246b451c 1.25px,transparent 1.25px),linear-gradient(180deg,#eef7f0 0%,#f7fbf4 55%,#edf6ee 100%);
+  background-size:22px 22px,100% 100%;
+  color:#1f3d2b;line-height:1.65;min-height:100vh;
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(90deg,#1d5c3a 0%,#246b45 60%,#2f7d52 100%);
+  color:#fff;padding:13px 6%;display:flex;justify-content:space-between;
+  align-items:center;box-shadow:0 4px 16px #18492e2e;
+  position:sticky;top:0;z-index:100;gap:12px;
+}
+.back-link{
+  display:inline-flex;align-items:center;gap:9px;
+  color:#fff;text-decoration:none;font-size:14px;font-weight:500;
+}
+.back-icon{
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#ffffff20;border:1px solid #ffffff55;
+  font-size:25px;line-height:1;transition:.2s;
+}
+.back-link:hover .back-icon{background:#ffffff35;transform:translateX(-2px)}
+.menu-toggle{
+  width:42px;height:42px;border:1px solid #ffffff55;
+  border-radius:12px;background:#ffffff18;
+  display:flex;flex-direction:column;justify-content:center;
+  align-items:center;gap:5px;cursor:pointer;transition:.2s;
+}
+.menu-toggle:hover{background:#ffffff30}
+.menu-toggle span{
+  width:20px;height:2px;border-radius:5px;
+  background:#fff;display:block;transition:.2s;
+}
+.menu{
+  position:absolute;right:6%;top:calc(100% + 8px);
+  min-width:220px;padding:8px;
+  background:#fff;border:1px solid #cce3d1;
+  border-radius:14px;box-shadow:0 10px 28px #183d2b2b;
+  display:none;flex-direction:column;gap:3px;
+}
+.menu.show{display:flex}
+.menu a{
+  display:block;padding:10px 13px;border-radius:9px;
+  color:#18472d;text-decoration:none;font-size:14px;
+  font-weight:500;transition:.2s;
+}
+.menu a:hover{background:#eaf6ee;color:#246b45}
+
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#123f27e8 0%,#1d5d3bc9 55%,#2f7d52b8 100%),
+  url("https://commons.wikimedia.org/wiki/Special:FilePath/Thao%20Suranaree%20Statue%20Korat%20Thailand.JPG?width=1600") center/cover no-repeat;
+  color:#fff;padding:66px 6% 56px;box-shadow:0 8px 24px #1d5c3a24;
+}
+.hero::before{
+  content:"";position:absolute;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,#ffe07d33 0%,transparent 70%);
+  top:-90px;right:-70px;pointer-events:none;
+}
+.hero-inner{max-width:1060px;margin:0 auto;position:relative;z-index:1}
+.breadcrumb{
+  display:inline-flex;align-items:center;gap:6px;background:#ffffff1f;
+  border:1px solid #ffffff38;padding:6px 14px;border-radius:999px;
+  font-size:13px;color:#e9faee;margin-bottom:14px;
+}
+.hero h1{font-size:35px;margin:0 0 10px;font-weight:700;line-height:1.3;text-shadow:0 3px 12px #0d2e1c45}
+.hero-sub{margin:0 0 24px;font-size:15.5px;font-weight:300;color:#e9faee;max-width:760px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-fav,.btn-share{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 20px;
+  border-radius:14px;border:2px solid #ffe07d;background:#fff;color:#18472d;
+  font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;
+  box-shadow:0 6px 18px #0f2c1c29;transition:.2s;
+}
+.btn-fav:hover,.btn-share:hover{transform:translateY(-2px);background:#fffdf5}
+.btn-fav.saved{
+  background:linear-gradient(135deg,#f8be24 0%,#e3930b 100%);
+  border-color:#fff0b3;color:#fff;text-shadow:0 1px 2px #7a4c0055;
+}
+.btn-share{border:1px solid #fff}
+.btn-map{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 20px;
+  border-radius:14px;background:#113823d9;border:1px solid #ffffff45;
+  color:#fff;text-decoration:none;font-size:14.5px;font-weight:500;transition:.2s;
+}
+.btn-map:hover{background:#0c2919;transform:translateY(-2px)}
+
+.container{
+  max-width:1060px;margin:32px auto 52px;padding:0 18px;
+  display:grid;grid-template-columns:1.65fr 1fr;gap:22px;align-items:start;
+}
+.card{
+  position:relative;background:#fff;border-radius:18px;border:1px solid #cce3d1;
+  padding:24px;box-shadow:0 6px 20px #246b4512;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,#246b45 0%,#68b37b 65%,#f8be24 100%);
+}
+.card+.card{margin-top:20px}
+.card h2{
+  margin:0 0 14px;font-size:20px;color:#18472d;
+  display:flex;align-items:center;gap:8px;
+}
+.card p{margin:0 0 12px;color:#365041;font-size:15px}
+.card p:last-child{margin-bottom:0}
+
+.photo-banner{
+  position:relative;border-radius:16px;overflow:hidden;border:3px solid #e3f0e6;
+  box-shadow:0 8px 20px #18472d18;margin-bottom:16px;background:#eef7f0;
+}
+.photo-banner img{display:block;width:100%;height:260px;object-fit:cover;transition:.35s}
+.photo-banner:hover img{transform:scale(1.03)}
+.photo-caption{
+  background:linear-gradient(90deg,#18472d 0%,#246b45 100%);
+  color:#fff;font-size:13px;padding:9px 14px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.gallery-item{
+  background:#f6fbf7;border:1px solid #d5e8da;border-radius:14px;
+  overflow:hidden;box-shadow:0 4px 12px #246b450d;transition:.25s;
+}
+.gallery-item:hover{transform:translateY(-3px);border-color:#7ec290;box-shadow:0 8px 18px #246b451c}
+.gallery-item img{display:block;width:100%;height:135px;object-fit:cover;background:#eef7f0}
+.gallery-label{
+  padding:8px 10px;font-size:12.5px;font-weight:500;color:#18472d;
+  text-align:center;background:#fff;border-top:1px solid #e6f1e9;
+}
+
+.highlight-list{
+  list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;
+}
+.highlight-list li{
+  background:#f6fbf7;border:1px solid #d5e8da;border-left:5px solid #2c8254;
+  border-radius:12px;padding:14px 16px;
+}
+.highlight-list strong{display:block;color:#18472d;font-size:15.5px;margin-bottom:3px}
+.highlight-list span{font-size:14px;color:#526c5c}
+
+.food-list{display:flex;flex-direction:column;gap:12px}
+.food-item{
+  display:flex;gap:12px;align-items:center;background:#f7fcf8;
+  border:1px solid #d7e9dc;border-radius:14px;padding:10px 12px;transition:.2s;
+}
+.food-item:hover{background:#ebf7ee;border-color:#88c899}
+.food-thumb{
+  width:68px;height:68px;border-radius:12px;object-fit:cover;flex-shrink:0;
+  border:2px solid #fff;background:#eef7f0;box-shadow:0 3px 8px #18472d18;
+}
+.food-info strong{display:block;font-size:15px;color:#18472d;margin-bottom:2px}
+.food-info span{display:block;font-size:13px;color:#546e5e;line-height:1.45}
+.food-badge{
+  display:inline-block;margin-top:4px;font-size:11.5px;font-weight:600;
+  color:#9a5b00;background:#fff4d1;border:1px solid #f7d97e;
+  padding:2px 9px;border-radius:999px;
+}
+
+.info-list{display:flex;flex-direction:column;gap:13px}
+.info-item{padding-bottom:12px;border-bottom:1px solid #e7f1ea}
+.info-item:last-child{border-bottom:none;padding-bottom:0}
+.info-label{font-size:13px;font-weight:600;color:#2c8254;margin-bottom:2px}
+.info-value{font-size:14.5px;color:#1f3d2b}
+.tag-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{
+  background:#eaf6ee;color:#1e5c3b;border:1px solid #c5e2ce;
+  padding:5px 12px;border-radius:999px;font-size:13px;font-weight:500;
+}
+
+.nav-step-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn-step{
+  flex:1;min-width:130px;text-align:center;padding:11px 14px;border-radius:12px;
+  text-decoration:none;font-size:14px;font-weight:500;transition:.2s;
+}
+.btn-step-prev{background:#eef6f0;color:#18472d;border:1px solid #c6dfd0}
+.btn-step-prev:hover{background:#e1efe5}
+.btn-step-next{
+  background:linear-gradient(135deg,#246b45 0%,#3c915b 100%);
+  color:#fff;box-shadow:0 4px 12px #246b452b;
+}
+.btn-step-next:hover{background:linear-gradient(135deg,#184e31 0%,#2d7948 100%)}
+
+/* แผนที่ */
+.map-frame{width:100%;height:280px;border:0;border-radius:14px;display:block}
+.map-note{font-size:13px!important;color:#617568!important;margin-top:9px!important}
+
+/* สภาพอากาศ */
+.weather-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.weather-item{background:#f3faf5;border:1px solid #d5e8da;border-radius:13px;padding:13px}
+.weather-label{font-size:12px;color:#557260}
+.weather-value{font-size:20px;font-weight:700;color:#18472d;margin-top:3px}
+.weather-status{font-size:12px;color:#66806e;margin-top:12px}
+
+/* รีวิว */
+.review-link{
+  display:block;background:#f3faf5;border:1px solid #d5e8da;
+  border-radius:13px;padding:15px;color:#18472d;text-decoration:none;transition:.2s;
+}
+.review-link:hover{background:#eaf6ee}
+.review-link strong{display:block;margin-bottom:5px}
+.review-link span{font-size:13px;color:#587262}
+
+footer{
+  background:linear-gradient(90deg,#1d5c3a 0%,#246b45 60%,#2f7d52 100%);
+  color:#e9faee;text-align:center;padding:22px 16px;font-size:13px;
+}
+
+/* ดาวรายการโปรดลอย */
+.tg-floating-wrap{
+  position:fixed;right:22px;bottom:28px;z-index:9999;
+  touch-action:none;user-select:none;
+}
+.tg-floating-btn{
+  position:relative;width:62px;height:62px;border-radius:50%;
+  border:2px solid #ffe07d;background:linear-gradient(135deg,#f8be24 0%,#e3930b 100%);
+  color:#fff;font-size:28px;line-height:1;display:flex;align-items:center;
+  justify-content:center;cursor:grab;
+  box-shadow:0 10px 24px #183d2b3b,0 0 0 4px #f8be242e;
+  transition:transform .15s ease,box-shadow .2s ease;
+}
+.tg-floating-btn:active{cursor:grabbing;transform:scale(.96)}
+.tg-floating-btn.tg-pop{animation:tgBadgePop .35s ease}
+@keyframes tgBadgePop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+.tg-fav-badge{
+  position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;padding:0 6px;
+  border-radius:999px;background:#e53935;color:#fff;border:2px solid #fff;
+  font-size:12px;font-weight:700;display:inline-flex;align-items:center;
+  justify-content:center;box-shadow:0 3px 8px #0003;
+}
+
+/* กล่องยืนยัน */
+.tg-confirm-backdrop{
+  position:fixed;inset:0;background:#0e241866;backdrop-filter:blur(2px);
+  z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;
+}
+.tg-confirm-backdrop.show{display:flex}
+.tg-confirm-box{
+  width:min(360px,100%);background:#fff;border:1px solid #cce3d1;
+  border-radius:20px;padding:24px 22px;text-align:center;
+  box-shadow:0 18px 40px #102b1c40;color:#1f3d2b;
+}
+.tg-confirm-icon{
+  width:52px;height:52px;margin:0 auto 12px;border-radius:50%;
+  background:linear-gradient(135deg,#ffe27a 0%,#f5ae1c 100%);
+  color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px #e59e1038;
+}
+.tg-confirm-title{font-size:19px;font-weight:700;margin:0 0 6px;color:#18472d}
+.tg-confirm-desc{font-size:14px;color:#587262;margin:0 0 20px}
+.tg-confirm-actions{display:flex;gap:10px;justify-content:center}
+.tg-btn-choice{
+  flex:1;padding:11px 16px;border-radius:12px;font-family:inherit;
+  font-size:14.5px;font-weight:600;cursor:pointer;border:none;transition:.2s;
+}
+.tg-btn-yes{
+  background:linear-gradient(135deg,#246b45 0%,#3c915b 100%);
+  color:#fff;box-shadow:0 4px 12px #246b452e;
+}
+.tg-btn-yes:hover{background:linear-gradient(135deg,#184e31 0%,#2d7948 100%)}
+.tg-btn-no{background:#eef4f0;color:#355241;border:1px solid #c9dcd0}
+.tg-btn-no:hover{background:#e1ebe4}
+
+/* กลับด้านบน */
+.back-top{
+  position:fixed;right:25px;bottom:105px;width:45px;height:45px;
+  border:0;border-radius:50%;background:#246b45;color:#fff;
+  font-size:21px;cursor:pointer;box-shadow:0 5px 15px #183d2b38;
+  z-index:999;display:none;
+}
+.back-top.show{display:block}
+
+@media(max-width:820px){.container{grid-template-columns:1fr}}
+@media(max-width:600px){
+  header{padding:12px 16px}
+  .menu{right:16px}
+  .back-link{font-size:13px}
+  .hero{padding:48px 16px 40px}
+  .hero h1{font-size:25px}
+  .hero-sub{font-size:14px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .btn-fav,.btn-map,.btn-share{justify-content:center}
+  .gallery-grid{grid-template-columns:1fr}
+  .photo-banner img{height:200px}
+  .weather-grid{grid-template-columns:1fr 1fr}
+  .map-frame{height:230px}
+  .tg-floating-btn{width:56px;height:56px;font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="korat-mueang-1.html" class="back-link" onclick="goBack(event)">
+    <span class="back-icon">‹</span>
+    ย้อนกลับ
+  </a>
+
+  <button class="menu-toggle" id="menuToggle"
+    type="button" aria-label="เปิดเมนู" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="menu" id="menu">
+    <a href="index.html">⌂ หน้าแรก</a>
+    <a href="korat-mueang.html">▦ กลับหน้าอำเภอเมือง</a>
+    <a href="index.html#favorites">★ รายการโปรด</a>
+    <a href="weather.html">☀ สภาพอากาศ</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="breadcrumb">📍 จ.นครราชสีมา · อ.เมืองนครราชสีมา · ต.ในเมือง</div>
+    <h1>อนุสาวรีย์ท้าวสุรนารี (ลานย่าโม)</h1>
+    <p class="hero-sub">สัญลักษณ์คู่บ้านคู่เมืองของชาวโคราช แลนด์มาร์กสำคัญใจกลางเมืองนครราชสีมา ที่ผู้คนนิยมเดินทางมาสักการะขอพรเพื่อความเป็นสิริมงคล</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-fav" id="favBtn" onclick="toggleYamoFavorite()">
+        <span id="favStar">☆</span>
+        <span id="favText">บันทึกรายการโปรด</span>
+      </button>
+
+      <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=อนุสาวรีย์ท้าวสุรนารี+นครราชสีมา" target="_blank" rel="noopener">
+        🗺️ เปิดแผนที่ Google Maps
+      </a>
+
+      <button type="button" class="btn-share" onclick="sharePlace()">
+        🔗 แชร์สถานที่นี้
+      </button>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <div>
+    <article class="card">
+      <h2>🏛️ ประวัติและความสำคัญ</h2>
+
+      <div class="photo-banner">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thao%20Suranaree%20Statue%20Korat%20Thailand.JPG?width=1200" alt="อนุสาวรีย์ท้าวสุรนารีและประตูชุมพล นครราชสีมา">
+        <div class="photo-caption">
+          <span>✨ ลานอนุสาวรีย์ท้าวสุรนารีและซุ้มประตูชุมพล จ.นครราชสีมา</span>
+          <span>แลนด์มาร์กคู่เมือง</span>
+        </div>
+      </div>
+
+      <p>
+        <strong>อนุสาวรีย์ท้าวสุรนารี</strong> หรือที่ชาวโคราชและนักท่องเที่ยวเรียกด้วยความเคารพรักว่า <strong>“ลานย่าโม”</strong> สร้างขึ้นเมื่อปี พ.ศ. 2477 เพื่อเชิดชูเกียรติและรำลึกถึงวีรกรรมอันกล้าหาญของ <strong>ท้าวสุรนารี (คุณหญิงโม)</strong> ผู้กอบกู้เมืองนครราชสีมาในเหตุการณ์ทุ่งสัมฤทธิ์เมื่อปี พ.ศ. 2369 สมัยรัชกาลที่ 3
+      </p>
+      <p>
+        องค์อนุสาวรีย์หล่อด้วยทองแดงรมดำ สูง 1.85 เมตร หนักประมาณ 325 กิโลกรัม แต่งกายด้วยเครื่องยศพระราชทาน ประทับยืนสง่างามอยู่บนฐานไพทีสี่เหลี่ยมย่อมุมไม้สิบสอง หันหน้าไปทางทิศตะวันตก (ทางกรุงเทพมหานคร) เป็นศูนย์รวมจิตใจของชาวโคราชและจุดเริ่มต้นของงานฉลองวันแห่งชัยชนะของท้าวสุรนารีทุกปี
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thao%20Suranari%20Monument%20%28I%29.jpg?width=800" alt="องค์อนุสาวรีย์ท้าวสุรนารี">
+          <div class="gallery-label">🙏 องค์อนุสาวรีย์ท้าวสุรนารี</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yamo-and-Chomphon-Gate.JPG?width=800" alt="ลานย่าโมและประตูชุมพล">
+          <div class="gallery-label">🏛️ ลานย่าโม &amp; ประตูชุมพล</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thais%20pray%20in%20front%20of%20Yamo.jpg?width=800" alt="ผู้คนสักการะขอพรหน้าลานย่าโม">
+          <div class="gallery-label">🌼 สักการะขอพรหน้าลานย่าโม</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>✨ กิจกรรมและไฮไลต์ที่ไม่ควรพลาด</h2>
+      <ul class="highlight-list">
+        <li>
+          <strong>1. สักการะขอพรย่าโม</strong>
+          <span>นิยมถวายดอกดาวเรือง ธูปเทียน หมากพลู และปิดทองเพื่อขอพรเรื่องการงาน ความก้าวหน้า ความสำเร็จ และการเดินทางปลอดภัย</span>
+        </li>
+        <li>
+          <strong>2. เดินลอดซุ้มประตูชุมพล</strong>
+          <span>ด้านหลังอนุสาวรีย์เชื่อมต่อกับประตูชุมพล มีความเชื่อว่าหากเดินลอดซุ้มประตู 1 ครั้งจะได้กลับมาเยือนโคราชอีก 2 ครั้งจะได้มาทำงานหรืออยู่อาศัย และ 3 ครั้งจะได้คู่ครองเป็นชาวโคราช</span>
+        </li>
+        <li>
+          <strong>3. ชมการแสดงเพลงโคราชและรำบวงสรวง</strong>
+          <span>บริเวณรอบลานมักมีการแสดงเพลงโคราชพื้นบ้านและการรำบวงสรวงแก้บน ซึ่งเป็นเอกลักษณ์ทางวัฒนธรรมของเมืองนครราชสีมา</span>
+        </li>
+        <li>
+          <strong>4. เดินเล่นชมบรรยากาศเมืองเก่าและคูเมือง</strong>
+          <span>ช่วงเย็นถึงค่ำบริเวณลานย่าโมและสวนสาธารณะรอบคูเมืองมีอากาศเย็นสบายและบรรยากาศคึกคัก เหมาะสำหรับเดินพักผ่อน ถ่ายรูป และแวะชิมของอร่อย</span>
+        </li>
+      </ul>
+    </article>
+  </div>
+
+  <aside>
+    <div class="card">
+      <h2>🍜 อาหารอร่อยห้ามพลาดย่านลานย่าโม</h2>
+      <div class="food-list">
+        <div class="food-item">
+          <img class="food-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%9C%E0%B8%B1%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B5%E0%B9%88%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%B2%E0%B8%8A.png?width=300" alt="ผัดหมี่โคราช">
+          <div class="food-info">
+            <strong>ผัดหมี่โคราช</strong>
+            <span>เส้นหมี่เหนียวนุ่มผัดซอสสูตรเฉพาะของโคราช รสกลมกล่อม กินคู่ผักสด ถั่วงอก และพริกป่น</span>
+            <span class="food-badge">ของขึ้นชื่อโคราช</span>
+          </div>
+        </div>
+
+        <div class="food-item">
+          <img class="food-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%9C%E0%B8%B1%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B5%E0%B9%88.png?width=300" alt="ผัดหมี่สไตล์โคราช">
+          <div class="food-info">
+            <strong>ผัดหมี่สูตรดั้งเดิม</strong>
+            <span>อีกหนึ่งเมนูเส้นท้องถิ่นรสเข้มข้น หาทานง่ายตามร้านอาหารย่านถนนราชดำเนินและรอบตัวเมือง</span>
+            <span class="food-badge">เมนูยอดนิยม</span>
+          </div>
+        </div>
+
+        <div class="food-item">
+          <div class="food-info" style="padding:4px 2px">
+            <strong>ไก่ย่าง · ส้มตำ · หมูสะเต๊ะย่านเมืองเก่า</strong>
+            <span>รอบลานย่าโมและย่านคูเมืองมีร้านอาหารพื้นเมือง ปิ้งย่าง และของกินช่วงเย็น-ค่ำให้เลือกแวะชิมหลายร้าน</span>
+            <span class="food-badge">อร่อยช่วงเย็น-ค่ำ</span>
+          </div>
+        </div>
+
+        <div class="food-item">
+          <div class="food-info" style="padding:4px 2px">
+            <strong>ขนมหวานไทย &amp; เครื่องดื่มเย็น</strong>
+            <span>แวะพักคลายร้อนด้วยขนมหวานไทยและเครื่องดื่มเย็น ๆ หลังจากเดินสักการะและถ่ายรูปในย่านเมืองเก่า</span>
+            <span class="food-badge">เติมความสดชื่น</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📌 ข้อมูลการท่องเที่ยว</h2>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-label">ที่ตั้ง</div>
+          <div class="info-value">ถนนราชดำเนิน ตำบลในเมือง อำเภอเมืองนครราชสีมา จังหวัดนครราชสีมา 30000</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">เวลาเปิด - ปิด</div>
+          <div class="info-value">เปิดให้เข้าสักการะตลอด 24 ชั่วโมง (ช่วง 07.00 – 21.00 น. มีร้านดอกไม้ธูปเทียนและเครื่องสักการะให้บริการ)</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">ค่าเข้าชม</div>
+          <div class="info-value">ไม่เสียค่าเข้าชม</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">การเดินทางและที่จอดรถ</div>
+          <div class="info-value">อยู่ใจกลางเมืองนครราชสีมา สะดวกทั้งรถยนต์ส่วนตัว รถสองแถวในเมือง และรถแท็กซี่ สามารถจอดรถบริเวณลานจอดหรือรอบคูเมืองแล้วเดินเข้าสู่ลานย่าโมได้ง่าย</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">ข้อแนะนำเพิ่มเติม</div>
+          <div class="info-value">ควรแต่งกายสุภาพเรียบร้อย เตรียมหมวกหรือร่มหากมาช่วงกลางวัน และระมัดระวังการจราจรบริเวณวงเวียนรอบอนุสาวรีย์</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">หมวดหมู่</div>
+          <div class="tag-wrap">
+            <span class="tag">อนุสรณ์สถาน</span>
+            <span class="tag">แลนด์มาร์ก</span>
+            <span class="tag">วัฒนธรรม</span>
+            <span class="tag">อาหารอร่อย</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🗺️ แผนที่ตำแหน่งสถานที่</h2>
+      <iframe
+        class="map-frame"
+        src="https://maps.google.com/maps?q=อนุสาวรีย์ท้าวสุรนารี%20นครราชสีมา&t=&z=17&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="แผนที่อนุสาวรีย์ท้าวสุรนารี">
+      </iframe>
+      <p class="map-note">แสดงตำแหน่งอนุสาวรีย์ท้าวสุรนารี (ลานย่าโม)</p>
+    </div>
+
+    <div class="card">
+      <h2>🌤️ สภาพอากาศปัจจุบัน</h2>
+      <div class="weather-grid">
+        <div class="weather-item">
+          <div class="weather-label">🌡️ อุณหภูมิ</div>
+          <div class="weather-value" id="weatherTemp">กำลังโหลด</div>
+        </div>
+        <div class="weather-item">
+          <div class="weather-label">💧 ความชื้น</div>
+          <div class="weather-value" id="weatherHumidity">กำลังโหลด</div>
+        </div>
+        <div class="weather-item">
+          <div class="weather-label">🌧️ โอกาสฝนตก</div>
+          <div class="weather-value" id="weatherRain">กำลังโหลด</div>
+        </div>
+        <div class="weather-item">
+          <div class="weather-label">💨 ความเร็วลม</div>
+          <div class="weather-value" id="weatherWind">กำลังโหลด</div>
+        </div>
+      </div>
+      <div class="weather-status" id="weatherStatus">กำลังเชื่อมต่อข้อมูลสภาพอากาศ...</div>
+    </div>
+
+    <div class="card">
+      <h2>⭐ คะแนนและความคิดเห็นจากผู้เข้าชม</h2>
+      <a class="review-link"
+         href="https://www.google.com/maps/search/?api=1&query=อนุสาวรีย์ท้าวสุรนารี+นครราชสีมา"
+         target="_blank" rel="noopener">
+        <strong>ดูคะแนนและความคิดเห็นบน Google Maps ↗</strong>
+        <span>ตรวจสอบคะแนนรีวิวและความคิดเห็นจากผู้เข้าชมจริงได้จาก Google Maps</span>
+      </a>
+      <p style="font-size:13px;color:#687c6e;margin-top:12px">
+        เว็บไซต์ TRAVEL GO ไม่เปิดให้ผู้เข้าชมเขียนรีวิวหรือให้คะแนนเอง และไม่ได้แสดงคะแนนที่ยังไม่ได้ตรวจสอบจากแหล่งข้อมูลจริง
+      </p>
+    </div>
+
+    <div class="nav-step-row">
+      <a class="btn-step btn-step-prev" href="korat-mueang-1.html">← หน้ารายการสถานที่</a>
+      <a class="btn-step btn-step-next" href="korat-mueang-1-2.html">ถัดไป: ประตูชุมพล →</a>
+    </div>
+  </aside>
+</main>
+
+<footer>TRAVEL GO | ท่องเที่ยวภาคตะวันออกเฉียงเหนือ</footer>
+
+<button type="button" class="back-top" id="backTopBtn"
+  onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  aria-label="กลับไปด้านบน">↑</button>
+
+<div class="tg-floating-wrap" id="tgFloatingFavWrap">
+  <button type="button" class="tg-floating-btn" id="tgFloatingFavBtn"
+    aria-label="รายการโปรด" title="ลากย้ายตำแหน่ง หรือกดเพื่อเปิดดูรายการโปรด">
+    ★<span class="tg-fav-badge" id="tgFavBadge">0</span>
+  </button>
+</div>
+
+<div class="tg-confirm-backdrop" id="tgConfirmModal" onclick="handleTgBackdropClick(event)">
+  <div class="tg-confirm-box" role="dialog" aria-modal="true" aria-labelledby="tgConfirmTitle">
+    <div class="tg-confirm-icon">★</div>
+    <h3 class="tg-confirm-title" id="tgConfirmTitle">ดูรายการโปรดหรือไม่?</h3>
+    <p class="tg-confirm-desc" id="tgConfirmDesc"></p>
+    <div class="tg-confirm-actions">
+      <button type="button" class="tg-btn-choice tg-btn-yes" onclick="confirmTgGoFavorites(true)">ใช่</button>
+      <button type="button" class="tg-btn-choice tg-btn-no" onclick="confirmTgGoFavorites(false)">ไม่</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PLACE_ID = "yamo";
+const TG_FAV_KEY = "travelgo_favorites_v1";
+const TG_POS_KEY = "travelgo_floating_star_pos_v1";
+
+/* ปุ่มย้อนกลับและเมนู */
+function goBack(event){
+  if(window.history.length > 1){
+    event.preventDefault();
+    window.history.back();
+  }
+}
+
+const menuToggle = document.getElementById("menuToggle");
+const menu = document.getElementById("menu");
+
+menuToggle.addEventListener("click",function(event){
+  event.stopPropagation();
+  const isOpen = menu.classList.toggle("show");
+  menuToggle.setAttribute("aria-expanded",isOpen);
+});
+
+document.addEventListener("click",function(event){
+  if(!menu.contains(event.target) && !menuToggle.contains(event.target)){
+    menu.classList.remove("show");
+    menuToggle.setAttribute("aria-expanded","false");
+  }
+});
+
+menu.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",function(){
+    menu.classList.remove("show");
+    menuToggle.setAttribute("aria-expanded","false");
+  });
+});
+
+function getTgFavIds(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(TG_FAV_KEY) || "[]");
+    return Array.isArray(raw) ? raw : [];
+  }catch(e){
+    return [];
+  }
+}
+
+function setTgFavIds(ids){
+  localStorage.setItem(TG_FAV_KEY, JSON.stringify(ids));
+}
+
+function syncFavUI(animate = false){
+  const ids = getTgFavIds();
+  const isSaved = ids.includes(PLACE_ID);
+
+  const btn = document.getElementById("favBtn");
+  const star = document.getElementById("favStar");
+  const text = document.getElementById("favText");
+
+  if(btn && star && text){
+    btn.classList.toggle("saved", isSaved);
+    star.textContent = isSaved ? "★" : "☆";
+    text.textContent = isSaved ? "บันทึกในรายการโปรดแล้ว" : "บันทึกรายการโปรด";
+  }
+
+  const badge = document.getElementById("tgFavBadge");
+  const floatBtn = document.getElementById("tgFloatingFavBtn");
+
+  if(badge) badge.textContent = String(ids.length);
+
+  if(animate && floatBtn){
+    floatBtn.classList.remove("tg-pop");
+    void floatBtn.offsetWidth;
+    floatBtn.classList.add("tg-pop");
+  }
+}
+
+function toggleYamoFavorite(){
+  const ids = getTgFavIds();
+  const idx = ids.indexOf(PLACE_ID);
+
+  if(idx > -1){
+    ids.splice(idx, 1);
+  }else{
+    ids.push(PLACE_ID);
+  }
+
+  setTgFavIds(ids);
+  syncFavUI(true);
+}
+
+function openTgConfirmModal(){
+  const count = getTgFavIds().length;
+
+  document.getElementById("tgConfirmDesc").textContent =
+    `คุณบันทึกรายการโปรดไว้ ${count} รายการ ต้องการดูรายการโปรดที่หน้าแรกใช่ไหม`;
+
+  document.getElementById("tgConfirmModal").classList.add("show");
+}
+
+function confirmTgGoFavorites(go){
+  document.getElementById("tgConfirmModal").classList.remove("show");
+
+  if(go){
+    window.location.href = "index.html#favorites";
+  }
+}
+
+function handleTgBackdropClick(e){
+  if(e.target.id === "tgConfirmModal"){
+    confirmTgGoFavorites(false);
+  }
+}
+
+/* ระบบลากย้ายปุ่มดาว */
+(function initTgDraggableStar(){
+  const wrap = document.getElementById("tgFloatingFavWrap");
+  const btn = document.getElementById("tgFloatingFavBtn");
+
+  if(!wrap || !btn) return;
+
+  function clampPos(left, top){
+    const maxX = Math.max(8, window.innerWidth - wrap.offsetWidth - 8);
+    const maxY = Math.max(8, window.innerHeight - wrap.offsetHeight - 8);
+
+    return {
+      left: Math.min(maxX, Math.max(8, left)),
+      top: Math.min(maxY, Math.max(8, top))
+    };
+  }
+
+  try{
+    const saved = JSON.parse(localStorage.getItem(TG_POS_KEY) || "null");
+
+    if(saved && typeof saved.left === "number" && typeof saved.top === "number"){
+      const pos = clampPos(saved.left, saved.top);
+      wrap.style.left = pos.left + "px";
+      wrap.style.top = pos.top + "px";
+      wrap.style.right = "auto";
+      wrap.style.bottom = "auto";
+    }
+  }catch(e){}
+
+  let isPointerDown = false;
+  let hasMoved = false;
+  let startX = 0;
+  let startY = 0;
+  let originLeft = 0;
+  let originTop = 0;
+
+  btn.addEventListener("pointerdown",function(e){
+    if(e.button !== undefined && e.button !== 0) return;
+
+    isPointerDown = true;
+    hasMoved = false;
+
+    const rect = wrap.getBoundingClientRect();
+
+    startX = e.clientX;
+    startY = e.clientY;
+    originLeft = rect.left;
+    originTop = rect.top;
+
+    wrap.style.left = rect.left + "px";
+    wrap.style.top = rect.top + "px";
+    wrap.style.right = "auto";
+    wrap.style.bottom = "auto";
+
+    btn.setPointerCapture(e.pointerId);
+  });
+
+  btn.addEventListener("pointermove",function(e){
+    if(!isPointerDown) return;
+
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if(Math.hypot(dx,dy) > 6) hasMoved = true;
+    if(!hasMoved) return;
+
+    const pos = clampPos(originLeft + dx,originTop + dy);
+
+    wrap.style.left = pos.left + "px";
+    wrap.style.top = pos.top + "px";
+  });
+
+  btn.addEventListener("pointerup",function(e){
+    if(!isPointerDown) return;
+
+    isPointerDown = false;
+
+    if(btn.hasPointerCapture(e.pointerId)){
+      btn.releasePointerCapture(e.pointerId);
+    }
+
+    if(hasMoved){
+      const rect = wrap.getBoundingClientRect();
+
+      localStorage.setItem(TG_POS_KEY,JSON.stringify({
+        left:rect.left,
+        top:rect.top
+      }));
+    }else{
+      openTgConfirmModal();
+    }
+  });
+
+  btn.addEventListener("pointercancel",function(){
+    isPointerDown = false;
+  });
+
+  window.addEventListener("storage",function(e){
+    if(e.key === TG_FAV_KEY || e.key === null){
+      syncFavUI(true);
+    }
+  });
+
+  window.addEventListener("resize",function(){
+    const rect = wrap.getBoundingClientRect();
+    const pos = clampPos(rect.left,rect.top);
+    wrap.style.left = pos.left + "px";
+    wrap.style.top = pos.top + "px";
+    wrap.style.right = "auto";
+    wrap.style.bottom = "auto";
+  });
+})();
+
+/* แชร์หน้าสถานที่ */
+async function sharePlace(){
+  const shareData = {
+    title:"อนุสาวรีย์ท้าวสุรนารี (ลานย่าโม) | TRAVEL GO",
+    text:"ชมข้อมูลท่องเที่ยวอนุสาวรีย์ท้าวสุรนารี จังหวัดนครราชสีมา",
+    url:window.location.href
+  };
+
+  if(navigator.share){
+    try{
+      await navigator.share(shareData);
+    }catch(error){
+      if(error.name !== "AbortError"){
+        alert("ไม่สามารถแชร์ได้ในขณะนี้");
+      }
+    }
+  }else{
+    try{
+      await navigator.clipboard.writeText(window.location.href);
+      alert("คัดลอกลิงก์แล้ว สามารถนำไปแชร์ได้");
+    }catch(error){
+      prompt("คัดลอกลิงก์นี้เพื่อแชร์",window.location.href);
+    }
+  }
+}
+
+/* สภาพอากาศจาก Open-Meteo */
+async function loadYamoWeather(){
+  const status = document.getElementById("weatherStatus");
+
+  try{
+    const geoURL =
+      "https://geocoding-api.open-meteo.com/v1/search?name=Nakhon%20Ratchasima&count=10&language=en&format=json";
+
+    const geoResponse = await fetch(geoURL);
+    if(!geoResponse.ok) throw new Error("Geocoding unavailable");
+
+    const geoData = await geoResponse.json();
+
+    const place = geoData.results?.find(item =>
+      item.country_code === "TH" &&
+      item.name.toLowerCase() === "nakhon ratchasima"
+    );
+
+    if(!place) throw new Error("Location not found");
+
+    const weatherURL =
+      `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&hourly=precipitation_probability&forecast_days=1&timezone=Asia%2FBangkok`;
+
+    const weatherResponse = await fetch(weatherURL);
+    if(!weatherResponse.ok) throw new Error("Weather unavailable");
+
+    const data = await weatherResponse.json();
+    const current = data.current;
+
+    const now = new Date(current.time).getTime();
+
+    let rainChance = null;
+
+    if(data.hourly?.time && data.hourly?.precipitation_probability){
+      let nearest = 0;
+      let difference = Infinity;
+
+      data.hourly.time.forEach((time,index)=>{
+        const diff = Math.abs(new Date(time).getTime() - now);
+
+        if(diff < difference){
+          difference = diff;
+          nearest = index;
+        }
+      });
+
+      rainChance = data.hourly.precipitation_probability[nearest];
+    }
+
+    document.getElementById("weatherTemp").textContent =
+      `${current.temperature_2m} °C`;
+
+    document.getElementById("weatherHumidity").textContent =
+      `${current.relative_humidity_2m} %`;
+
+    document.getElementById("weatherRain").textContent =
+      rainChance === null ? "ไม่มีข้อมูล" : `${rainChance} %`;
+
+    document.getElementById("weatherWind").textContent =
+      `${current.wind_speed_10m} กม./ชม.`;
+
+    status.textContent =
+      `ข้อมูลสภาพอากาศบริเวณตัวเมืองนครราชสีมา จาก Open-Meteo อัปเดต ${current.time.replace("T"," ")} น.`;
+
+  }catch(error){
+    document.getElementById("weatherTemp").textContent = "—";
+    document.getElementById("weatherHumidity").textContent = "—";
+    document.getElementById("weatherRain").textContent = "—";
+    document.getElementById("weatherWind").textContent = "—";
+
+    status.textContent =
+      "ไม่สามารถโหลดข้อมูลสภาพอากาศได้ในขณะนี้ กรุณาลองใหม่ภายหลัง";
+  }
+}
+
+loadYamoWeather();
+
+/* ปุ่มกลับด้านบน */
+window.addEventListener("scroll",()=>{
+  const button = document.getElementById("backTopBtn");
+
+  if(button){
+    button.classList.toggle("show",window.scrollY > 350);
+  }
+});
+
+syncFavUI(false);
+</script>
+
+</body>
+</html>
+

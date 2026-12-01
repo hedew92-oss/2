@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>จังหวัดสกลนคร | TRAVEL GO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Prompt', sans-serif;
+  background: #f4f8f4;
+  color: #244b35;
+}
+
+header {
+  background: #26734d;
+  color: white;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 15px;
+  background: #e2f1e5;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.hero p {
+  color: #58745f;
+  font-size: 13px;
+}
+
+.container {
+  padding: 20px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.search {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid #d5e5d8;
+  border-radius: 25px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.districts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.district {
+  background: white;
+  border: 1px solid #dce9df;
+  border-radius: 12px;
+  padding: 15px 12px;
+  font-size: 13px;
+  color: #315c40;
+}
+
+.number {
+  color: #31915a;
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+@media (max-width: 400px) {
+  .districts {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌿 TRAVEL GO</div>
+  <a href="index.html">← กลับหน้าแรก</a>
+</header>
+
+<section class="hero">
+  <h1>จังหวัดสกลนคร</h1>
+  <p>เมืองสามธรรม งดงามด้วยธรรมชาติและวัฒนธรรม</p>
+</section>
+
+<div class="container">
+  <h2>อำเภอในจังหวัดสกลนคร</h2>
+
+  <input
+    class="search"
+    id="searchInput"
+    type="text"
+    placeholder="ค้นหาอำเภอ..."
+    oninput="searchDistrict()"
+  >
+
+  <div class="districts" id="districtList"></div>
+</div>
+
+<script>
+const districts = [
+  "เมืองสกลนคร",
+  "กุสุมาลย์",
+  "กุดบาก",
+  "พรรณานิคม",
+  "พังโคน",
+  "วาริชภูมิ",
+  "นิคมน้ำอูน",
+  "วานรนิวาส",
+  "คำตากล้า",
+  "บ้านม่วง",
+  "อากาศอำนวย",
+  "สว่างแดนดิน",
+  "ส่องดาว",
+  "เต่างอย",
+  "โคกศรีสุพรรณ",
+  "เจริญศิลป์",
+  "โพนนาแก้ว",
+  "ภูพาน"
+];
+
+function showDistricts(data) {
+  document.getElementById("districtList").innerHTML =
+    data.map(name => `
+      <div class="district">
+        <span class="number">${districts.indexOf(name) + 1}.</span>
+        ${name}
+      </div>
+    `).join("");
+}
+
+function searchDistrict() {
+  const keyword = document.getElementById("searchInput").value.trim();
+
+  const result = districts.filter(name =>
+    name.includes(keyword)
+  );
+
+  showDistricts(result);
+}
+
+showDistricts(districts);
+</script>
+<script src="floating-fav.js"></script>
+</body>
+</html>

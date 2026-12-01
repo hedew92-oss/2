@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>จังหวัดบุรีรัมย์ | TRAVEL GO</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Prompt',sans-serif;background:#f3f8f3;color:#244331}
+header{background:#246b45;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:700}
+header a{color:white;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(135deg,#246b45,#72a982);color:white;text-align:center;padding:65px 15px}
+.hero h1{font-size:34px;margin:0 0 10px}
+.hero p{margin:0;font-size:15px}
+.container{max-width:1100px;margin:35px auto;padding:0 16px}
+.heading{text-align:center;margin-bottom:25px}
+.heading h2{font-size:24px;margin-bottom:5px}
+.heading p{color:#718477;margin:0}
+.search{width:100%;padding:14px;border:1px solid #cbdccd;border-radius:12px;font-family:inherit;font-size:15px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.district{background:white;padding:18px;border-radius:13px;box-shadow:0 3px 12px #24433110;font-size:15px}
+.number{color:#5c9970;font-weight:600;margin-right:8px}
+footer{background:#246b45;color:white;text-align:center;padding:20px;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌿 TRAVEL GO</div>
+  <a href="index.html">← กลับหน้าแรก</a>
+</header>
+
+<section class="hero">
+  <h1>จังหวัดบุรีรัมย์</h1>
+  <p>BURIRAM · เมืองปราสาทหิน</p>
+</section>
+
+<main class="container">
+  <div class="heading">
+    <h2>อำเภอในจังหวัดบุรีรัมย์</h2>
+    <p>ทั้งหมด 23 อำเภอ</p>
+  </div>
+
+  <input class="search" id="search" type="text" placeholder="🔍 ค้นหาอำเภอ..." oninput="searchDistrict()">
+
+  <div class="grid" id="districtList"></div>
+</main>
+
+<footer>TRAVEL GO | ท่องเที่ยวภาคตะวันออกเฉียงเหนือ</footer>
+
+<script>
+const districts = [
+"อำเภอเมืองบุรีรัมย์",
+"อำเภอคูเมือง",
+"อำเภอกระสัง",
+"อำเภอนางรอง",
+"อำเภอหนองกี่",
+"อำเภอละหานทราย",
+"อำเภอประโคนชัย",
+"อำเภอบ้านกรวด",
+"อำเภอพุทไธสง",
+"อำเภอลำปลายมาศ",
+"อำเภอสตึก",
+"อำเภอปะคำ",
+"อำเภอนาโพธิ์",
+"อำเภอหนองหงส์",
+"อำเภอพลับพลาชัย",
+"อำเภอห้วยราช",
+"อำเภอโนนสุวรรณ",
+"อำเภอชำนิ",
+"อำเภอบ้านใหม่ไชยพจน์",
+"อำเภอโนนดินแดง",
+"อำเภอบ้านด่าน",
+"อำเภอแคนดง",
+"อำเภอเฉลิมพระเกียรติ"
+];
+
+function showDistricts(data){
+  document.getElementById("districtList").innerHTML =
+  data.length
+  ? data.map(name=>`
+    <div class="district">
+      <span class="number">${districts.indexOf(name)+1}.</span>
+      ${name}
+    </div>
+  `).join("")
+  : `<p>ไม่พบอำเภอที่ค้นหา</p>`;
+}
+
+function searchDistrict(){
+  const keyword=document.getElementById("search").value.trim();
+  const result=districts.filter(name=>name.includes(keyword));
+  showDistricts(result);
+}
+
+showDistricts(districts);
+</script>
+<script src="floating-fav.js"></script>
+</body>
+</html>
